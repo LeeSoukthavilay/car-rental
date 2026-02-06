@@ -6,8 +6,14 @@ import { CarForm } from "@/components/car-form";
 
 export default async function EditCarPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const parsedId = parseInt(id);
+
+  if (isNaN(parsedId)) {
+    notFound();
+  }
+
   const car = await db.query.cars.findFirst({
-    where: eq(cars.id, parseInt(id)),
+    where: eq(cars.id, parsedId),
   });
 
   if (!car) {
