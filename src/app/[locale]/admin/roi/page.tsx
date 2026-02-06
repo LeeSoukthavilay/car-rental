@@ -6,8 +6,11 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { Calculator, TrendingUp, TrendingDown, AlertTriangle } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function ROICalculator() {
+  const t = useTranslations("ROI");
+
   // Inputs
   const [carPrice, setCarPrice] = useState(800000);
   const [downPayment, setDownPayment] = useState(200000);
@@ -58,56 +61,56 @@ export default function ROICalculator() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold tracking-tight">Investment ROI Calculator</h1>
+      <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
       
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* INPUTS */}
         <Card>
            <CardHeader>
              <CardTitle className="flex items-center gap-2">
-                <Calculator className="h-5 w-5" /> Calculation Variables
+                <Calculator className="h-5 w-5" /> {t("calculationVariables")}
              </CardTitle>
            </CardHeader>
            <CardContent className="space-y-6">
               <div className="space-y-4">
-                 <h3 className="font-semibold text-sm text-muted-foreground border-b pb-2">Purchase & Financing</h3>
+                 <h3 className="font-semibold text-sm text-muted-foreground border-b pb-2">{t("purchaseAndFinancing")}</h3>
                  <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                       <Label>Car Price</Label>
+                       <Label>{t("carPrice")}</Label>
                        <Input type="number" value={carPrice} onChange={e => setCarPrice(Number(e.target.value))} />
                     </div>
                     <div className="space-y-2">
-                       <Label>Down Payment</Label>
+                       <Label>{t("downPayment")}</Label>
                        <Input type="number" value={downPayment} onChange={e => setDownPayment(Number(e.target.value))} />
                     </div>
                     <div className="space-y-2">
-                       <Label>Interest Rate (%)</Label>
+                       <Label>{t("interestRate")}</Label>
                        <Input type="number" value={interestRate} onChange={e => setInterestRate(Number(e.target.value))} />
                     </div>
                     <div className="space-y-2">
-                       <Label>Loan Term (Months)</Label>
+                       <Label>{t("loanTerm")}</Label>
                        <Input type="number" value={loanTerm} onChange={e => setLoanTerm(Number(e.target.value))} />
                     </div>
                  </div>
               </div>
 
               <div className="space-y-4">
-                 <h3 className="font-semibold text-sm text-muted-foreground border-b pb-2">Operational</h3>
+                 <h3 className="font-semibold text-sm text-muted-foreground border-b pb-2">{t("operational")}</h3>
                  <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                       <Label>Avg. Daily Rate</Label>
+                       <Label>{t("avgDailyRate")}</Label>
                        <Input type="number" value={dailyRate} onChange={e => setDailyRate(Number(e.target.value))} />
                     </div>
                     <div className="space-y-2">
-                       <Label>Occupancy (Days/Month)</Label>
+                       <Label>{t("occupancy")}</Label>
                        <Input type="number" max={30} value={occupancyDays} onChange={e => setOccupancyDays(Number(e.target.value))} />
                     </div>
                     <div className="space-y-2">
-                       <Label>Yearly Insurance</Label>
+                       <Label>{t("yearlyInsurance")}</Label>
                        <Input type="number" value={insuranceYearly} onChange={e => setInsuranceYearly(Number(e.target.value))} />
                     </div>
                      <div className="space-y-2">
-                       <Label>Monthly Maint.</Label>
+                       <Label>{t("monthlyMaint")}</Label>
                        <Input type="number" value={maintenanceMonthly} onChange={e => setMaintenanceMonthly(Number(e.target.value))} />
                     </div>
                  </div>
@@ -119,24 +122,24 @@ export default function ROICalculator() {
         <div className="space-y-6">
             <Card className="bg-primary/5 border-primary/20">
                 <CardHeader>
-                    <CardTitle>Financial Summary</CardTitle>
+                    <CardTitle>{t("financialSummary")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div className="flex justify-between items-center text-sm">
-                        <span>Monthly Installment:</span>
+                        <span>{t("monthlyInstallment")}:</span>
                         <span className="font-mono text-red-500 font-semibold">-฿{monthlyPayment.toFixed(0)}</span>
                     </div>
                      <div className="flex justify-between items-center text-sm">
-                        <span>Operating Costs:</span>
+                        <span>{t("operatingCosts")}:</span>
                         <span className="font-mono text-red-500 font-semibold">-฿{(monthlyCost - monthlyPayment).toFixed(0)}</span>
                     </div>
                     <div className="flex justify-between items-center text-sm border-b pb-2">
-                        <span>Estimated Revenue:</span>
+                        <span>{t("estimatedRevenue")}:</span>
                         <span className="font-mono text-green-600 font-semibold">+฿{monthlyRevenue.toFixed(0)}</span>
                     </div>
                     
                     <div className="flex justify-between items-center text-xl font-bold pt-2">
-                        <span>Net Cash Flow:</span>
+                        <span>{t("netCashFlow")}:</span>
                         <span className={netCashFlow > 0 ? "text-green-600" : "text-red-600"}>
                             {netCashFlow > 0 ? "+" : ""}฿{netCashFlow.toFixed(0)} / mo
                         </span>
@@ -148,24 +151,24 @@ export default function ROICalculator() {
                 <Card>
                     <CardContent className="pt-6 flex flex-col items-center text-center">
                         <TrendingUp className="h-8 w-8 text-blue-500 mb-2" />
-                        <span className="text-muted-foreground text-sm">Break-Even Point</span>
+                        <span className="text-muted-foreground text-sm">{t("breakEvenPoint")}</span>
                         <span className="text-2xl font-bold mt-1">
-                            {breakEvenMonths > 0 ? `${(breakEvenMonths).toFixed(1)} Mo` : "Never"}
+                            {breakEvenMonths > 0 ? `${(breakEvenMonths).toFixed(1)} ${t("month")}` : t("never")}
                         </span>
                          <span className="text-xs text-muted-foreground">
-                            To recover down payment
+                            {t("toRecoverDownPayment")}
                         </span>
                     </CardContent>
                 </Card>
                  <Card>
                     <CardContent className="pt-6 flex flex-col items-center text-center">
                         <AlertTriangle className={`h-8 w-8 mb-2 ${occupancyDays < 15 ? "text-red-500" : "text-yellow-500"}`} />
-                        <span className="text-muted-foreground text-sm">Risk Assessment</span>
+                        <span className="text-muted-foreground text-sm">{t("riskAssessment")}</span>
                         <span className="text-xl font-bold mt-1">
-                            {occupancyDays < 10 ? "High Risk" : occupancyDays < 20 ? "Moderate" : "Low Risk"}
+                            {occupancyDays < 10 ? t("highRisk") : occupancyDays < 20 ? t("moderate") : t("lowRisk")}
                         </span>
                          <span className="text-xs text-muted-foreground">
-                            Based on occupancy
+                            {t("basedOnOccupancy")}
                         </span>
                     </CardContent>
                 </Card>
@@ -173,11 +176,11 @@ export default function ROICalculator() {
             
              <Card>
                 <CardHeader>
-                    <CardTitle className="text-base">Worst Case Scenario (10 days occupancy)</CardTitle>
+                    <CardTitle className="text-base">{t("worstCaseScenario")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                      <div className="flex justify-between items-center">
-                        <span className="text-sm text-muted-foreground">Net Cash Flow:</span>
+                        <span className="text-sm text-muted-foreground">{t("netCashFlow")}:</span>
                         <span className="font-bold text-red-500">
                              ฿{((dailyRate * 10) - monthlyCost).toFixed(0)}
                         </span>
