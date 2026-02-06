@@ -1,0 +1,23 @@
+{
+  "HomePage": {
+    "title": "驾驭您的梦想",
+    "subtitle": "提供各种豪华车和城市车的高级租车服务。立即预订，享受旅程。",
+    "featuredVehicles": "特色车辆",
+    "featuredSubtitle": "从我们要受好评的高级车队中选择。",
+    "viewAllCars": "查看所有车辆",
+    "whyChoose": "为什么选择 DriveX？",
+    "easyBooking": "轻松预订",
+    "easyBookingDesc": "通过我们要简化的流程，只需点击几下即可预订您的车辆。",
+    "premiumFleet": "高级车队",
+    "premiumFleetDesc": "按照最高标准进行维护，以确保您的安全和舒适。",
+    "transparentPricing": "价格透明",
+    "transparentPricingDesc": "无隐藏费用。您看到的就是您支付的。"
+  },
+  "Navigation": {
+    "home": "首页",
+    "cars": "车辆",
+    "about": "关于我们",
+    "contact": "联系我们",
+    "signIn": "登录"
+  }
+}

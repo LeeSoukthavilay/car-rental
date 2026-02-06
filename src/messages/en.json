@@ -1,0 +1,23 @@
+{
+  "HomePage": {
+    "title": "Drive Your Dream",
+    "subtitle": "Premium car rental service with a wide range of luxury and city cars. Book now and enjoy the ride.",
+    "featuredVehicles": "Featured Vehicles",
+    "featuredSubtitle": "Select from our top-rated premium fleet.",
+    "viewAllCars": "View All Cars",
+    "whyChoose": "Why Choose DriveX?",
+    "easyBooking": "Easy Booking",
+    "easyBookingDesc": "Book your car in just a few clicks with our streamlined process.",
+    "premiumFleet": "Premium Fleet",
+    "premiumFleetDesc": "Maintained to the highest standards for your safety and comfort.",
+    "transparentPricing": "Transparent Pricing",
+    "transparentPricingDesc": "No hidden fees. What you see is exactly what you pay."
+  },
+  "Navigation": {
+    "home": "Home",
+    "cars": "Cars",
+    "about": "About",
+    "contact": "Contact",
+    "signIn": "Sign In"
+  }
+}

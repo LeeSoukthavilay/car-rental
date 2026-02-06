@@ -3,10 +3,12 @@ import { db } from "@/lib/db";
 import { cars } from "@/lib/schema";
 import { CarCard } from "@/components/car-card";
 import { Button } from "@/components/ui/button";
-import { CalendarIcon as CalendarIconLucide, Search, Car } from "lucide-react";
-import Link from "next/link";
+import { CalendarIcon as CalendarIconLucide, Search } from "lucide-react";
+import { Link } from "@/i18n/routing";
+import { getTranslations } from "next-intl/server";
 
 export default async function Home() {
+  const t = await getTranslations('HomePage');
   // Fetch featured cars (limit 3)
   const featuredCars = await db.select().from(cars).limit(3);
 
@@ -25,11 +27,10 @@ export default async function Home() {
         
         <div className="container mx-auto px-4 text-center space-y-6">
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
-            Drive Your Dream
+            {t('title')}
           </h1>
           <p className="text-xl md:text-2xl text-gray-200 max-w-2xl mx-auto">
-            Premium car rental service with a wide range of luxury and city cars.
-            Book now and enjoy the ride.
+            {t('subtitle')}
           </p>
           
           <SearchForm />
@@ -41,11 +42,11 @@ export default async function Home() {
         <div className="container mx-auto px-4">
             <div className="flex justify-between items-end mb-12">
                 <div>
-                    <h2 className="text-3xl font-bold tracking-tight mb-2">Featured Vehicles</h2>
-                    <p className="text-muted-foreground">Select from our top-rated premium fleet.</p>
+                    <h2 className="text-3xl font-bold tracking-tight mb-2">{t('featuredVehicles')}</h2>
+                    <p className="text-muted-foreground">{t('featuredSubtitle')}</p>
                 </div>
                 <Button variant="outline" asChild>
-                    <Link href="/cars">View All Cars</Link>
+                    <Link href="/cars">{t('viewAllCars')}</Link>
                 </Button>
             </div>
             
@@ -60,28 +61,28 @@ export default async function Home() {
        {/* Services / USP */}
        <section className="py-20 bg-muted/50">
            <div className="container mx-auto px-4 text-center">
-               <h2 className="text-3xl font-bold mb-12">Why Choose DriveX?</h2>
+               <h2 className="text-3xl font-bold mb-12">{t('whyChoose')}</h2>
                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                    <div className="p-6 bg-background rounded-lg shadow-sm">
                        <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
                            <CalendarIconLucide className="h-6 w-6" />
                        </div>
-                       <h3 className="text-xl font-semibold mb-2">Easy Booking</h3>
-                       <p className="text-muted-foreground">Book your car in just a few clicks with our streamlined process.</p>
+                       <h3 className="text-xl font-semibold mb-2">{t('easyBooking')}</h3>
+                       <p className="text-muted-foreground">{t('easyBookingDesc')}</p>
                    </div>
                    <div className="p-6 bg-background rounded-lg shadow-sm">
                         <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
                            <Search className="h-6 w-6" />
                        </div>
-                       <h3 className="text-xl font-semibold mb-2">Premium Fleet</h3>
-                       <p className="text-muted-foreground">Maintained to the highest standards for your safety and comfort.</p>
+                       <h3 className="text-xl font-semibold mb-2">{t('premiumFleet')}</h3>
+                       <p className="text-muted-foreground">{t('premiumFleetDesc')}</p>
                    </div>
                    <div className="p-6 bg-background rounded-lg shadow-sm">
                         <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
                            <Search className="h-6 w-6" />
                        </div>
-                       <h3 className="text-xl font-semibold mb-2">Transparent Pricing</h3>
-                       <p className="text-muted-foreground">No hidden fees. What you see is exactly what you pay.</p>
+                       <h3 className="text-xl font-semibold mb-2">{t('transparentPricing')}</h3>
+                       <p className="text-muted-foreground">{t('transparentPricingDesc')}</p>
                    </div>
                </div>
            </div>
