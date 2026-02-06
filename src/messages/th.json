@@ -19,5 +19,25 @@
     "about": "เกี่ยวกับเรา",
     "contact": "ติดต่อ",
     "signIn": "เข้าสู่ระบบ"
+  },
+  "Admin": {
+    "dashboard": "แดชบอร์ด",
+    "fleetManagement": "จัดการยานพาหนะ",
+    "bookings": "การจอง",
+    "documents": "เอกสาร",
+    "gpsTracking": "ติดตาม GPS",
+    "customers": "ลูกค้า",
+    "roiCalculator": "คำนวณ ROI",
+    "settings": "ตั้งค่า",
+    "exitAdmin": "ออกจากระบบแอดมิน",
+    "title": "ไดรฟ์เอ็กซ์ แอดมิน",
+    "totalRevenue": "รายได้รวม",
+    "totalCars": "รถทั้งหมด",
+    "available": "ว่าง",
+    "rented": "เช่าแล้ว",
+    "overview": "ภาพรวม",
+    "recentSales": "ยอดขายล่าสุด",
+    "fromLastMonth": "จากเดือนที่แล้ว",
+    "sinceLastHour": "จากชั่วโมงที่แล้ว"
   }
 }

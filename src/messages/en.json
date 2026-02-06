@@ -19,5 +19,25 @@
     "about": "About",
     "contact": "Contact",
     "signIn": "Sign In"
+  },
+  "Admin": {
+    "dashboard": "Dashboard",
+    "fleetManagement": "Fleet Management",
+    "bookings": "Bookings",
+    "documents": "Documents",
+    "gpsTracking": "GPS Tracking",
+    "customers": "Customers",
+    "roiCalculator": "ROI Calculator",
+    "settings": "Settings",
+    "exitAdmin": "Exit Admin",
+    "title": "DriveX Admin",
+    "totalRevenue": "Total Revenue",
+    "totalCars": "Total Cars",
+    "available": "Available",
+    "rented": "Rented",
+    "overview": "Overview",
+    "recentSales": "Recent Sales",
+    "fromLastMonth": "from last month",
+    "sinceLastHour": "since last hour"
   }
 }

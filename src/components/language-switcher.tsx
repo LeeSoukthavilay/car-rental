@@ -21,7 +21,7 @@ export function LanguageSwitcher() {
 
   return (
     <Select value={locale} onValueChange={handleValueChange}>
-      <SelectTrigger className="w-[120px] bg-background">
+      <SelectTrigger className="w-[120px] bg-background" suppressHydrationWarning>
         <SelectValue placeholder="Language" />
       </SelectTrigger>
       <SelectContent>

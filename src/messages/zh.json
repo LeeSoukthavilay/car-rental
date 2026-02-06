@@ -19,5 +19,25 @@
     "about": "关于我们",
     "contact": "联系我们",
     "signIn": "登录"
+  },
+  "Admin": {
+    "dashboard": "仪表板",
+    "fleetManagement": "车队管理",
+    "bookings": "预订",
+    "documents": "文档",
+    "gpsTracking": "GPS 追踪",
+    "customers": "客户",
+    "roiCalculator": "ROI 计算器",
+    "settings": "设置",
+    "exitAdmin": "退出管理",
+    "title": "DriveX 管理",
+    "totalRevenue": "总收入",
+    "totalCars": "车辆总数",
+    "available": "可用",
+    "rented": "已租",
+    "overview": "概览",
+    "recentSales": "最近销售",
+    "fromLastMonth": "较上月",
+    "sinceLastHour": "较上小时"
   }
 }
