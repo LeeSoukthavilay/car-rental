@@ -26,6 +26,7 @@ export function AdminSidebar() {
     { href: "/admin/gps", label: t("gpsTracking"), icon: MapPin },
     { href: "/admin/customers", label: t("customers"), icon: Users },
     { href: "/admin/roi", label: t("roiCalculator"), icon: Calculator },
+    { href: "/admin/analysis", label: "Analysis", icon: LayoutDashboard }, // TODO: Add translation
     { href: "/admin/settings", label: t("settings"), icon: Settings },
   ];
 
@@ -57,13 +58,13 @@ export function AdminSidebar() {
         </nav>
       </div>
       <div className="mt-auto p-4 border-t">
-         <Link
-            href="/"
-            className="flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary"
-         >
-            <LogOut className="h-4 w-4" />
-            {t("exitAdmin")}
-         </Link>
+        <Link
+          href="/"
+          className="flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary"
+        >
+          <LogOut className="h-4 w-4" />
+          {t("exitAdmin")}
+        </Link>
       </div>
     </div>
   );

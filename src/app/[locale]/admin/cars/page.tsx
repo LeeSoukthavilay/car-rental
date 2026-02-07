@@ -13,9 +13,31 @@ import { Edit, Trash2, Plus } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { CarAction } from "@/components/car-action";
+import { count, desc } from "drizzle-orm";
+import { PaginationControls } from "@/components/ui/pagination-controls";
 
-export default async function AdminCarsPage() {
-  const allCars = await db.select().from(cars).orderBy(cars.id);
+export default async function AdminCarsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string; limit?: string }>;
+}) {
+  const { page: pageParam, limit: limitParam } = await searchParams;
+  const page = parseInt(pageParam || "1");
+  const limit = parseInt(limitParam || "10");
+  const offset = (page - 1) * limit;
+
+  // Get total count
+  const totalCountResult = await db.select({ count: count() }).from(cars);
+  const totalCount = totalCountResult[0].count;
+  const totalPages = Math.ceil(totalCount / limit);
+
+  // Get paginated data
+  const allCars = await db
+    .select()
+    .from(cars)
+    .orderBy(cars.id)
+    .limit(limit)
+    .offset(offset);
 
   return (
     <div className="space-y-6">
@@ -72,6 +94,8 @@ export default async function AdminCarsPage() {
           </TableBody>
         </Table>
       </div>
+
+      <PaginationControls currentPage={page} totalPages={totalPages} />
     </div>
   );
 }

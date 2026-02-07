@@ -1,5 +1,6 @@
 "use client";
 
+import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -13,7 +14,16 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useState } from "react";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, FileSignature } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { MoreHorizontal } from "lucide-react";
 
 interface BookingActionProps {
   bookingId: number;
@@ -34,9 +44,31 @@ export function BookingAction({ bookingId }: BookingActionProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        <Button variant="outline" size="sm">Manage</Button>
-      </DialogTrigger>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" className="h-8 w-8 p-0">
+            <span className="sr-only">Open menu</span>
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+          <DropdownMenuItem asChild>
+            <Link href={`/admin/contracts/create/${bookingId}`}>
+              <FileSignature className="mr-2 h-4 w-4" />
+              Create Contract
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DialogTrigger asChild>
+            <DropdownMenuItem>
+              <CheckCircle className="mr-2 h-4 w-4" />
+              Complete Booking
+            </DropdownMenuItem>
+          </DialogTrigger>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>Manage Booking #{bookingId}</DialogTitle>
@@ -57,10 +89,10 @@ export function BookingAction({ bookingId }: BookingActionProps) {
             <Label>Damage / Cleaning Fee</Label>
             <Input type="number" value={damageFee} onChange={(e) => setDamageFee(Number(e.target.value))} />
           </div>
-          
+
           <div className="bg-muted p-4 rounded-lg mt-2 flex justify-between items-center font-bold">
-             <span>Total Extra:</span>
-             <span className="text-red-500">+฿{totalExtra.toLocaleString()}</span>
+            <span>Total Extra:</span>
+            <span className="text-red-500">+฿{totalExtra.toLocaleString()}</span>
           </div>
         </div>
         <DialogFooter>
