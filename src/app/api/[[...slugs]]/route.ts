@@ -19,6 +19,8 @@ const app = new Elysia({ prefix: "/api" })
       pricePerDay,
       plateNumber,
       imageUrl,
+      displayOrder,
+      images,
     } = body as any;
     if (!make || !model || !pricePerDay) throw new Error("Missing fields");
 
@@ -31,8 +33,12 @@ const app = new Elysia({ prefix: "/api" })
       pricePerDay: parseInt(pricePerDay),
       plateNumber,
       imageUrl,
+      displayOrder: parseInt(displayOrder || "0"),
+      images,
       status: "available",
-    });
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    }).returning();
     return result[0];
   })
   .put("/cars/:id", async ({ params, body }) => {
@@ -46,6 +52,8 @@ const app = new Elysia({ prefix: "/api" })
       pricePerDay,
       plateNumber,
       imageUrl,
+      displayOrder,
+      images,
     } = body as any;
 
     const result = await db
@@ -59,6 +67,8 @@ const app = new Elysia({ prefix: "/api" })
         pricePerDay: parseInt(pricePerDay),
         plateNumber,
         imageUrl,
+        displayOrder: parseInt(displayOrder || "0"),
+        images,
         updatedAt: new Date(),
       })
       .where(eq(cars.id, parseInt(id)))

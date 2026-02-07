@@ -24,6 +24,8 @@ export const cars = pgTable("cars", {
   gpsEnabled: boolean("gps_enabled").default(false),
   vin: text("vin"),
   color: text("color"),
+  displayOrder: integer("display_order").default(0), // Higher number = higher priority
+  images: jsonb("images"), // Array of image URLs
   year: integer("year"),
   purchaseDate: timestamp("purchase_date"),
   purchasePrice: integer("purchase_price"),

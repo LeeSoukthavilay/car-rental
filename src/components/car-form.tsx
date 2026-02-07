@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import { Loader2, X, Trash2 } from "lucide-react";
 
 interface CarFormProps {
   initialData?: any;
@@ -23,15 +23,22 @@ import { uploadCarImage } from "@/actions/upload-car-image";
 export function CarForm({ initialData }: CarFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [preview, setPreview] = useState<string | null>(initialData?.imageUrl || null);
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<FileList | null>(null);
+  const [currentImages, setCurrentImages] = useState<string[]>(initialData?.images || (initialData?.imageUrl ? [initialData.imageUrl] : []));
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selectedFile = e.target.files?.[0];
-    if (selectedFile) {
-      setFile(selectedFile);
-      setPreview(URL.createObjectURL(selectedFile));
+    const selectedFiles = e.target.files;
+    if (selectedFiles && selectedFiles.length > 0) {
+      setFiles(selectedFiles);
     }
+  };
+
+  const removeImage = (indexToRemove: number) => {
+    setCurrentImages((prev) => prev.filter((_, index) => index !== indexToRemove));
+  };
+
+  const removeAllImages = () => {
+    setCurrentImages([]);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -39,25 +46,35 @@ export function CarForm({ initialData }: CarFormProps) {
     setLoading(true);
 
     const formData = new FormData(e.currentTarget);
-    let imageUrl = initialData?.imageUrl;
+    // Start with current images (which might have been edited/deleted)
+    let imageUrls: string[] = [...currentImages];
 
     try {
-      // Upload image if a new file is selected
-      if (file) {
-        const uploadFormData = new FormData();
-        uploadFormData.append("file", file);
+      // Upload new images
+      if (files && files.length > 0) {
+        for (let i = 0; i < files.length; i++) {
+          const uploadFormData = new FormData();
+          uploadFormData.append("file", files[i]);
 
-        const uploadRes = await uploadCarImage(uploadFormData);
-        if (uploadRes.error || !uploadRes.url) {
-          throw new Error(uploadRes.error || "Upload failed");
+          const uploadRes = await uploadCarImage(uploadFormData);
+          if (uploadRes.success && uploadRes.url) {
+            imageUrls.push(uploadRes.url);
+          }
         }
-        imageUrl = uploadRes.url;
       }
 
       const data = Object.fromEntries(formData.entries());
-      // Remove file from data to be sent to API and ensure imageUrl is set
       delete data.file;
-      data.imageUrl = imageUrl;
+
+      // Ensure numbers
+      data.seats = parseInt(data.seats as string) as any;
+      data.pricePerDay = parseInt(data.pricePerDay as string) as any;
+      data.displayOrder = parseInt(data.displayOrder as string || "0") as any;
+
+      // Add images array
+      (data as any).images = imageUrls;
+      // Keep primary imageUrl as the first image for backward compatibility
+      (data as any).imageUrl = imageUrls.length > 0 ? imageUrls[0] : null;
 
       const url = initialData ? `/api/cars/${initialData.id}` : '/api/cars';
       const method = initialData ? 'PUT' : 'POST';
@@ -72,6 +89,7 @@ export function CarForm({ initialData }: CarFormProps) {
         router.push('/admin/cars');
         router.refresh();
       } else {
+        console.error(await res.text());
         alert(initialData ? 'Failed to update car' : 'Failed to create car');
       }
     } catch (error) {
@@ -142,19 +160,66 @@ export function CarForm({ initialData }: CarFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="file">Car Image</Label>
-        <div className="flex items-center gap-4">
-          {preview && (
-            <img src={preview} alt="Car preview" className="w-32 h-20 object-cover rounded-md border" />
-          )}
-          <Input
-            id="file"
-            name="file"
-            type="file"
-            accept="image/*"
-            onChange={handleFileChange}
-          />
-        </div>
+        <Label htmlFor="displayOrder">Display Order (Higher Number = Shows First)</Label>
+        <Input id="displayOrder" name="displayOrder" type="number" defaultValue={initialData?.displayOrder || 0} />
+      </div>
+
+      <div className="space-y-4">
+        <Label htmlFor="file">Car Images (Unlimited)</Label>
+
+        {/* Existing Images Preview */}
+        {currentImages.length > 0 && (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <p className="text-xs text-muted-foreground">Current Images:</p>
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                onClick={removeAllImages}
+                className="h-6 text-xs"
+              >
+                <Trash2 className="w-3 h-3 mr-1" /> Remove All
+              </Button>
+            </div>
+            <div className="flex gap-4 overflow-x-auto pb-2">
+              {currentImages.map((img: string, idx: number) => (
+                <div key={idx} className="relative shrink-0 group">
+                  <img src={img} alt={`Car ${idx}`} className="w-32 h-20 object-cover rounded-md border" />
+                  <button
+                    type="button"
+                    onClick={() => removeImage(idx)}
+                    className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* New Upload Preview */}
+        {files && files.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-xs text-muted-foreground">New Uploads:</p>
+            <div className="flex gap-4 overflow-x-auto pb-2">
+              {Array.from(files).map((file, idx) => (
+                <img key={idx} src={URL.createObjectURL(file)} alt={`New Preview ${idx}`} className="w-32 h-20 object-cover rounded-md border shrink-0" />
+              ))}
+            </div>
+          </div>
+        )}
+
+        <Input
+          id="file"
+          name="file"
+          type="file"
+          accept="image/*"
+          multiple
+          onChange={handleFileChange}
+        />
+        <p className="text-sm text-muted-foreground">Select multiple files to upload.</p>
       </div>
 
       <div className="flex justify-end gap-4">

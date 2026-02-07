@@ -58,6 +58,7 @@ export default async function AdminCarsPage({
               <TableHead>Image</TableHead>
               <TableHead>Make/Model</TableHead>
               <TableHead>Type</TableHead>
+              <TableHead>Display Order</TableHead>
               <TableHead>Plate</TableHead>
               <TableHead>Price/Day</TableHead>
               <TableHead>Status</TableHead>
@@ -79,6 +80,9 @@ export default async function AdminCarsPage({
                   {car.make} {car.model}
                 </TableCell>
                 <TableCell>{car.type}</TableCell>
+                <TableCell>
+                  <Badge variant="outline">{car.displayOrder}</Badge>
+                </TableCell>
                 <TableCell>{car.plateNumber}</TableCell>
                 <TableCell>฿{car.pricePerDay.toLocaleString()}</TableCell>
                 <TableCell>
